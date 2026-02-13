@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CAFFEINE.OS - High energy coffee for the rebellious.">
+    <title>CAFFEINE.OS | SYSTEM ONLINE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 0. SYSTEM VARIABLES --- */
+        :root {
+            --bg-paper: #F0F0F0;
+            --black: #000000;
+            --acid-green: #CCFF00;
+            --hot-pink: #FF00FF;
+            --cyan: #00FFFF;
+            
+            --border-thick: 4px solid var(--black);
+            --shadow-hard: 8px 8px 0px var(--black);
+            --shadow-active: 0px 0px 0px var(--black);
+            
+            --font-head: 'Space Grotesk', sans-serif;
+            --font-code: 'Space Mono', monospace;
+            
+            --container-width: 1200px;
+        }
+
+        /* --- 1. RESET --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--black);
+            font-family: var(--font-code);
+            line-height: 1.4;
+            overflow-x: hidden;
+            
+            /* Technical Grid Background Pattern */
+            background-image: linear-gradient(var(--black) 1px, transparent 1px),
+            linear-gradient(90deg, var(--black) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-blend-mode: overlay;
+            /* Make grid subtle */
+            background-color: #F0F0F0; 
+            /* Grid opacity hack using gradient transparency */
+            background-image: linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- 2. TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: var(--font-head);
+            text-transform: uppercase;
+            font-weight: 700;
+            line-height: 0.9;
+        }
+
+        h1 { font-size: clamp(4rem, 10vw, 8rem); letter-spacing: -2px; }
+        h2 { font-size: clamp(2rem, 5vw, 4rem); background: var(--black); color: var(--bg-paper); display: inline-block; padding: 0.2rem 1rem; }
+        p { font-size: 1rem; margin-bottom: 1rem; }
+
+        /* --- 3. UI COMPONENTS --- */
+        .container {
+            width: 90%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+        }
+
+        .brutal-box {
+            background: var(--bg-paper);
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--hot-pink);
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            padding: 1rem 2rem;
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.1s steps(1); /* Steps makes it feel mechanical */
+        }
+
+        .btn:hover {
+            background: var(--acid-green);
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0px var(--black);
+        }
+
+        .btn:active {
+            transform: translate(8px, 8px);
+            box-shadow: var(--shadow-active);
+        }
+
+        /* --- 4. NAVIGATION --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg-paper);
+            border-bottom: var(--border-thick);
+            padding: 1.5rem 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 700;
+            border: 2px solid var(--black);
+            padding: 0.2rem 0.5rem;
+            background: var(--acid-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 700;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 4px;
+            background: var(--black);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after { width: 100%; }
+
+        /* --- 5. HERO SECTION --- */
+        .hero {
+            padding: 6rem 0;
+            border-bottom: var(--border-thick);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: auto;
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            filter: grayscale(100%) contrast(1.2);
+            transition: filter 0.3s;
+        }
+
+        .hero-img:hover {
+            filter: grayscale(0%) contrast(1);
+        }
+
+        /* Floating Badge */
+        .badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: var(--cyan);
+            border: var(--border-thick);
+            padding: 1rem;
+            font-weight: 700;
+            transform: rotate(5deg);
+        }
+
+        /* --- 6. MARQUEE --- */
+        .marquee-container {
+            background: var(--black);
+            color: var(--acid-green);
+            padding: 1rem 0;
+            border-bottom: var(--border-thick);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: scroll 15s linear infinite;
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .marquee-content span { margin: 0 2rem; }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- 7. MENU GRID (RAW) --- */
+        .menu-section {
+            padding: 6rem 0;
+            background: var(--bg-paper);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-item {
+            position: relative;
+            padding: 2rem;
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            transition: transform 0.2s, background 0.2s;
+            background: #fff;
+        }
+
+        .menu-item:hover {
+            background: var(--cyan);
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px var(--black);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--black);
+            padding-bottom: 0.5rem;
+        }
+
+        .item-name {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .item-price {
+            background: var(--black);
+            color: var(--acid-green);
+            padding: 0.2rem 0.5rem;
+            font-weight: 700;
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        /* --- 8. MANIFESTO --- */
+        .manifesto {
+            padding: 6rem 0;
+            border-top: var(--border-thick);
+            border-bottom: var(--border-thick);
+            background: var(--acid-green);
+        }
+
+        .manifesto-box {
+            text-align: right; /* Brutalist alignment */
+            max-width: 800px;
+            margin-left: auto;
+            border-left: var(--border-thick);
+            padding-left: 2rem;
+        }
+
+        .drop-cap {
+            float: right;
+            font-family: var(--font-head);
+            font-size: 6rem;
+            line-height: 0.8;
+            margin-left: 1rem;
+            color: var(--bg-paper);
+            text-shadow: 4px 4px 0px var(--black);
+        }
+
+        /* --- 9. FOOTER / LOCATION --- */
+        footer {
+            padding: 4rem 0;
+        }
+
+        .footer-box {
+            border: var(--border-thick);
+            padding: 3rem;
+            background: var(--black);
+            color: var(--bg-paper);
+            box-shadow: var(--shadow-hard);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .address h4 { color: var(--acid-green); margin-bottom: 0.5rem; }
+
+        .social-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .computer-btn {
+            background: #C0C0C0; /* Old Windows gray */
+            border-top: 2px solid #fff;
+            border-left: 2px solid #fff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            padding: 0.5rem 1rem;
+            color: var(--black);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .computer-btn:active {
+            border-top: 2px solid #404040;
+            border-left: 2px solid #404040;
+            border-right: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+            background: #a0a0a0;
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-img-wrapper { order: -1; transform: scale(0.9); }
+            h1 { font-size: 3.5rem; }
+            
+            .nav-links { display: none; } /* Hidden for simplicity */
+            .nav-inner { flex-wrap: wrap; gap: 1rem; justify-content: center; }
+            
+            .manifesto-box { text-align: left; border-left: none; border-right: var(--border-thick); padding-right: 2rem; padding-left: 0; margin-right: auto; margin-left: 0; }
+            .drop-cap { float: left; margin-right: 1rem; margin-left: 0; }
+            
+            .footer-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="logo">CAFFEINE.OS</a>
+            <ul class="nav-links">
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#manifesto" class="nav-link">Manifesto</a></li>
+                <li><a href="#location" class="nav-link">Location</a></li>
+            </ul>
+            <a href="#" class="btn">ORDER_NOW</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>WAKE UP.<br><span style="color: var(--hot-pink); -webkit-text-stroke: 2px black;">REBOOT.</span></h1>
+                <p style="background: white; border: 2px solid black; display: inline-block; padding: 10px; font-weight: bold;">
+                    > SYSTEM STATUS: CAFFEINATED
+                </p>
+            </div>
+            <div class="hero-img-wrapper">
+                <div class="badge">V.2.0</div>
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coffee Cup" class="hero-img">
+            </div>
+        </div>
+    </header>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>FRESH ROAST // NO BS</span>
+            <span>WIFI IS FAST // COFFEE IS DARK</span>
+            <span>SYSTEM OVERRIDE // DRINK MORE</span>
+            <span>FRESH ROAST // NO BS</span>
+            <span>WIFI IS FAST // COFFEE IS DARK</span>
+            <span>SYSTEM OVERRIDE // DRINK MORE</span>
+        </div>
+    </div>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2>// EXECUTE_MENU</h2>
+            <div class="menu-grid">
+                
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">VOID_ESPRESSO</span>
+                        <span class="item-price">$3.50</span>
+                    </div>
+                    <p class="item-desc">Double shot. Pure darkness. No milk, no sugar, no mercy.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">GLITCH_LATTE</span>
+                        <span class="item-price">$5.00</span>
+                    </div>
+                    <p class="item-desc">Oat milk + Espresso + Charcoal powder. Tastes like the internet.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">CYBER_DRIP</span>
+                        <span class="item-price">$4.00</span>
+                    </div>
+                    <p class="item-desc">Single origin batch brew. High bandwidth flavor profile.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">ACID_COLD_BREW</span>
+                        <span class="item-price">$5.50</span>
+                    </div>
+                    <p class="item-desc">Steeped 24hrs. Citrus notes. Will keep you awake until 3024.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="manifesto" class="manifesto">
+        <div class="container">
+            <div class="manifesto-box">
+                <span class="drop-cap">W</span>
+                <h3>WE DON'T DO "COZY".</h3>
+                <p>We believe coffee is a utility. It is fuel for the machine. We roast loud, we brew fast, and we don't care about your latte art requests.</p>
+                <p><strong>CAFFEINE.OS</strong> is a terminal for creators, hackers, and insomnia enthusiasts.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="location">
+        <div class="container">
+            <div class="footer-box">
+                <div class="address">
+                    <h4>// SERVER_LOC</h4>
+                    <p>127.0.0.1 Mainframe St.<br>Sector 7, Neo-City</p>
+                    <br>
+                    <p>> MON-FRI: 0600 - 1800<br>> SAT-SUN: 0800 - 2000</p>
+                </div>
+                
+                <div class="social-btns">
+                    <button class="computer-btn">INSTA.EXE</button>
+                    <button class="computer-btn">TWITTER.BAT</button>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem; font-family: var(--font-code); font-size: 0.8rem;">
+                © 2024 CAFFEINE.OS // ALL SYSTEMS GO
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
